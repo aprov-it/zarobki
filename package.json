@@ -1,0 +1,12 @@
+{
+  "name": "zarobki",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "encrypt": "node tools/crypt.mjs encrypt private/index.src.html index.html",
+    "decrypt": "node tools/crypt.mjs decrypt index.html private/index.src.html"
+  },
+  "devDependencies": {
+    "hash-wasm": "4.11.0"
+  }
+}
