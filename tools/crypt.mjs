@@ -35,9 +35,9 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&
 async function askPassword() {
   if (process.env.ZAROBKI_PASSWORD) return process.env.ZAROBKI_PASSWORD;
   const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: true });
-  rl._writeToOutput = () => {};
-  process.stdout.write('Hasło: ');
-  const pw = await new Promise(r => rl.question('', r));
+  let muted = false; // pokazuje tylko prompt, ukrywa wpisywane znaki
+  rl._writeToOutput = s => { if (!muted) process.stdout.write(s); };
+  const pw = await new Promise(r => { rl.question('Hasło: ', r); muted = true; });
   rl.close(); process.stdout.write('\n');
   return pw;
 }
